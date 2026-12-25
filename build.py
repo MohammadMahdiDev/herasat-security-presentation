@@ -16,8 +16,8 @@ s("هنگام حادثه", ["قطع از شبکه","خاموش نکردن، دس
 s("چک‌لیست", [("سیستم خودم","نظارت بر فناوری اطلاعات"),("پادویش نصب، فعال و به‌روز","پادویش روی همه سیستم‌ها"),("بدون آنتی‌ویروس دیگر","نرم‌افزار فقط با مجوز"),("فلش فقط سازمانی و اسکن‌شده","پورت باز در سیستم همکاران: گزارش"),("ری‌استارت دوره‌ای مودم ایستگاه","ثبت و پیگیری حوادث")], "table")
 s("جمع‌بندی", ["فقط پادویش؛ فعال و به‌روز","فلش: فقط سازمانی و اسکن‌شده","مودم ایستگاه: ری‌استارت دوره‌ای","پورت باز دیدید: گزارش"], "end", "s10.jpg")
 fa=str.maketrans("0123456789","۰۱۲۳۴۵۶۷۸۹")
-css=f"""@font-face{{font-family:V;src:url(file:///home/sandbox/.fonts/Vazirmatn-Regular.ttf)}}
-@font-face{{font-family:V;font-weight:bold;src:url(file:///home/sandbox/.fonts/Vazirmatn-Bold.ttf)}}
+css=f"""@font-face{{font-family:V;src:url(fonts/Vazirmatn-Regular.ttf)}}
+@font-face{{font-family:V;font-weight:bold;src:url(fonts/Vazirmatn-Bold.ttf)}}
 @page{{size:338.67mm 190.5mm;margin:0}}
 body{{margin:0;font-family:V;direction:rtl;color:#1F2A37}}
 .sl{{width:338.67mm;height:190.5mm;position:relative;page-break-after:always;background:#fff;overflow:hidden}}
