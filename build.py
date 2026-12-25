@@ -1,18 +1,19 @@
 from weasyprint import HTML
 B="#0B4F8A"; 
 slides=[]
-def s(title, body, kind="list", num=None):
-    slides.append((title,body,kind))
+def s(title, body, kind="list", img=None):
+    slides.append((title,body,kind,img))
 s("حفاظت از سامانه‌ها و داده‌های سازمانی", "", "title")
-s("دو سیستم، دو نقش", ["سیستم سازمانی: متصل به شبکه سازمان","سیستم خودتان: مستقل","سیستم خودتان: مسئولیت مستقیم","فناوری اطلاعات: نظارت"], "two")
-s("بدون اینترنت، خطر از کجاست؟", ["فلش و حافظه آلوده","نرم‌افزار غیرمجاز یا کرک‌شده","وصل کردن گوشی و تجهیز شخصی","رمز ضعیف یا مشترک","دسترسی افراد متفرقه به سیستم"])
-s("پادویش: الزام پدافند غیرعامل", ["فقط پادویش","بدون آنتی‌ویروس دیگر","همیشه فعال و به‌روز"], "big")
+s("دو سیستم، دو نقش", ["سیستم سازمانی: متصل به شبکه سازمان","سیستم خودتان: مستقل","سیستم خودتان: مسئولیت مستقیم","فناوری اطلاعات: نظارت"], "list", "s2.jpg")
+s("بدون اینترنت، خطر از کجاست؟", ["فلش و حافظه آلوده","نرم‌افزار غیرمجاز یا کرک‌شده","وصل کردن گوشی و تجهیز شخصی","رمز ضعیف یا مشترک","دسترسی افراد متفرقه به سیستم"], "list", "s3.jpg")
+s("پادویش: الزام پدافند غیرعامل", ["فقط پادویش","بدون آنتی‌ویروس دیگر","همیشه فعال و به‌روز"], "big", "s4.jpg")
 s("پادویش روی سیستم خودتان", ["نصب پادویش، حذف بقیه","حفاظت لحظه‌ای روشن","به‌روزرسانی طبق روال IT","اسکن هر فلش قبل از باز کردن","گزارش هشدار به IT"])
-s("نکات امنیتی سیستم خودتان", ["رمز قوی و قفل سیستم","فقط فلش سازمانی و اسکن‌شده","گوشی را به سیستم وصل نکنید","نرم‌افزار فقط با مجوز IT","پشتیبان از فایل‌های مهم"])
+s("نکات امنیتی سیستم خودتان", ["رمز قوی و قفل سیستم","فقط فلش سازمانی و اسکن‌شده","گوشی را به سیستم وصل نکنید","نرم‌افزار فقط با مجوز IT","پشتیبان از فایل‌های مهم"], "list", "s6.jpg")
+s("مودم ایستگاه: ری‌استارت دوره‌ای", ["هر چند روز یک‌بار ری‌استارت","خاموش، ۳۰ ثانیه صبر، روشن","در زمانی که ارسال داده مختل نشود","تنظیمات فقط با هماهنگی IT","قطعی یا رفتار غیرعادی: گزارش"], "list", "s7.jpg")
 s("حفاظت از داده‌ها", ["رعایت طبقه‌بندی","انتقال فایل فقط از مسیر مجاز","پشتیبان جدا از سیستم اصلی","حداقل دسترسی"])
 s("هنگام حادثه", ["قطع از شبکه","خاموش نکردن، دستکاری نکردن","تماس با IT","تغییر رمز از سیستم سالم","ثبت زمان و نشانه‌ها"], "steps")
-s("چک‌لیست", [("سیستم خودم","نظارت بر فناوری اطلاعات"),("پادویش نصب، فعال و به‌روز","پادویش روی همه سیستم‌ها"),("بدون آنتی‌ویروس دیگر","نرم‌افزار فقط با مجوز"),("فلش فقط سازمانی و اسکن‌شده","کنترل استفاده از حافظه‌های جانبی"),("رمز قوی و قفل سیستم","ثبت و پیگیری حوادث")], "table")
-s("جمع‌بندی", ["فقط پادویش؛ فعال و به‌روز","فلش: فقط سازمانی و اسکن‌شده","سیستم خودتان: مسئولیت شما","فناوری اطلاعات: نظارت"], "end")
+s("چک‌لیست", [("سیستم خودم","نظارت بر فناوری اطلاعات"),("پادویش نصب، فعال و به‌روز","پادویش روی همه سیستم‌ها"),("بدون آنتی‌ویروس دیگر","نرم‌افزار فقط با مجوز"),("فلش فقط سازمانی و اسکن‌شده","کنترل حافظه‌های جانبی"),("ری‌استارت دوره‌ای مودم ایستگاه","ثبت و پیگیری حوادث")], "table")
+s("جمع‌بندی", ["فقط پادویش؛ فعال و به‌روز","فلش: فقط سازمانی و اسکن‌شده","مودم ایستگاه: ری‌استارت دوره‌ای","فناوری اطلاعات: نظارت"], "end", "s10.jpg")
 fa=str.maketrans("0123456789","۰۱۲۳۴۵۶۷۸۹")
 css=f"""@font-face{{font-family:V;src:url(file:///home/sandbox/.fonts/Vazirmatn-Regular.ttf)}}
 @font-face{{font-family:V;font-weight:bold;src:url(file:///home/sandbox/.fonts/Vazirmatn-Bold.ttf)}}
@@ -44,14 +45,22 @@ table{{width:100%;border-collapse:collapse;font-size:17pt}}
 th{{background:{B};color:#fff;padding:4mm;text-align:right}}
 td{{padding:3.6mm 4mm;border-bottom:0.4mm solid #D5DEE8}}
 tr:nth-child(even) td{{background:#F5F8FB}}
-.q{{position:absolute;bottom:24mm;right:30mm;left:25mm;background:{B};color:#fff;font-size:24pt;font-weight:bold;padding:6mm 10mm;text-align:center}}
+.q{{position:absolute;bottom:26mm;right:30mm;left:25mm;background:{B};color:#fff;font-size:24pt;font-weight:bold;padding:6mm 10mm;text-align:center}}
+.ph{{position:absolute;top:0;left:0;width:40%;height:100%;background-size:cover;background-position:center}}
+.wi .hd,.wi .ct,.wi .q{{left:calc(40% + 14mm)}}
+.wi .ft{{left:calc(40% + 14mm)}}
+.cr{{position:absolute;bottom:15mm;left:calc(40% + 14mm);font-size:9pt;color:#7A8796}}
+.title .tbg{{position:absolute;inset:0;background:url(t.jpg) center/cover}}
+.title .tov{{position:absolute;inset:0;background:linear-gradient(270deg,rgba(11,79,138,.97) 45%,rgba(11,79,138,.55))}}
+.title h1,.title .sub,.title .meta{{z-index:2}}
 """
 h=["<html><head><meta charset=utf-8><style>"+css+"</style></head><body>"]
 n=len(slides)
-for i,(t,b,k) in enumerate(slides,1):
+for i,(t,b,k,im) in enumerate(slides,1):
     if k=="title":
-        h.append(f"<div class='sl title'><h1>{t}</h1><div class=sub>ویژه مسئولین حراست</div><div class=meta>ارائه‌دهنده: ……………………<br>واحد فناوری اطلاعات<br>تاریخ: ……………………</div><div class=strip></div></div>");continue
-    h.append(f"<div class=sl><div class=bar></div><div class=hd>{t}</div><div class=ct>")
+        h.append(f"<div class='sl title'><div class=tbg></div><div class=tov></div><h1>{t}</h1><div class=sub>ویژه مسئولین حراست</div><div class=meta>ارائه‌دهنده: ……………………<br>واحد فناوری اطلاعات<br>تاریخ: ……………………</div><div class=strip></div></div>");continue
+    w=" wi" if im else ""
+    h.append(f"<div class='sl{w}'><div class=bar></div>"+(f"<div class=ph style='background-image:url({im})'></div>" if im else "")+f"<div class=hd>{t}</div><div class=ct>")
     if k=="two":
         h.append(f"<div class=box><h3>سیستم خودتان</h3><p>مستقل</p><p><b>مسئولیت مستقیم شما</b></p></div><div class=box><h3>سیستم سازمانی</h3><p>متصل به شبکه سازمان</p><p><b>فناوری اطلاعات: نظارت</b></p></div>")
     elif k=="steps":
@@ -62,8 +71,8 @@ for i,(t,b,k) in enumerate(slides,1):
         cls=" class=big" if k=="big" else ""
         h.append(f"<ul{cls}>"+"".join(f"<li>{x}</li>" for x in b)+"</ul>")
     h.append("</div>")
-    if k=="end": h.append("<div class=q>اگر سوالی دارید مطرح کنید</div>")
+    if k=="end": h.append("<div class=q>اگر سوالی دارید مطرح کنید</div><div class=cr>منابع تصاویر: Unsplash.com (مجوز استفاده رایگان Unsplash)</div>")
     h.append(f"<div class=ft>واحد فناوری اطلاعات</div><div class=pn>{str(i).translate(fa)} از {str(n).translate(fa)}</div></div>")
 h.append("</body></html>")
 open("deck.html","w").write("".join(h))
-HTML("deck.html").write_pdf("ارائه-امنیت-حراست.pdf")
+HTML("deck.html",base_url=".").write_pdf("ارائه-امنیت-حراست.pdf")
