@@ -154,3 +154,61 @@ for i, (title, img, kind, body, nt) in enumerate(S, 2):
 
 prs.save("ارائه-امنیت-حراست.pptx")
 print("ok", N)
+
+# ---------- Pro version (PowerPoint 2013+/365): subtle fade transitions + staggered fade-in ----------
+from lxml import etree
+P = "http://schemas.openxmlformats.org/presentationml/2006/main"
+
+def anim_xml(groups):
+    nid = [3]
+    def i():
+        nid[0] += 1; return nid[0]
+    pars = []
+    t = 150
+    for g in groups:
+        effs = []
+        for sp in g:
+            effs.append(f'''<p:par><p:cTn id="{i()}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" nodeType="withEffect"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>
+<p:set><p:cBhvr><p:cTn id="{i()}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>
+<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{i()}" dur="600"/><p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl></p:cBhvr></p:animEffect>
+</p:childTnLst></p:cTn></p:par>''')
+        pars.append(f'<p:par><p:cTn id="{i()}" fill="hold"><p:stCondLst><p:cond delay="{t}"/></p:stCondLst><p:childTnLst>{"".join(effs)}</p:childTnLst></p:cTn></p:par>')
+        t += 250
+    return f'''<p:timing xmlns:p="{P}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>
+<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>
+<p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond></p:stCondLst><p:childTnLst>{"".join(pars)}</p:childTnLst></p:cTn></p:par>
+</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>
+</p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>'''
+
+def groups_for(slide, idx):
+    shs = list(slide.shapes)
+    if idx == 0:
+        return [[s.shape_id] for s in shs[1:]]
+    k = 7 if shs[0].shape_type == 13 else 5
+    head = [shs[k - 4].shape_id, shs[k - 5 + 2].shape_id] if False else []
+    groups, box = [], None
+    for s in shs[k:]:
+        cx, cy = s.left + s.width / 2, s.top + s.height / 2
+        inside = box and box[0] <= cx <= box[2] and box[1] <= cy <= box[3]
+        if inside:
+            groups[-1].append(s.shape_id)
+        else:
+            groups.append([s.shape_id])
+            box = (s.left, s.top, s.left + s.width, s.top + s.height) if s.width > Inches(1.5) else None
+    return groups
+
+pro = Presentation("ارائه-امنیت-حراست.pptx")
+for idx, slide in enumerate(pro.slides):
+    sld = slide._element
+    gs = groups_for(slide, idx)
+    tr = etree.fromstring(f'<p:transition xmlns:p="{P}" spd="slow"><p:fade/></p:transition>')
+    tm = etree.fromstring(anim_xml(gs))
+    ext = sld.find(f"{{{P}}}extLst")
+    if ext is not None:
+        ext.addprevious(tr); ext.addprevious(tm)
+    else:
+        sld.append(tr); sld.append(tm)
+    for el in sld.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}latin", "{http://schemas.openxmlformats.org/drawingml/2006/main}cs", "{http://schemas.openxmlformats.org/drawingml/2006/main}ea"):
+        if el.get("typeface") == FONT: el.set("typeface", "Segoe UI")
+pro.save("ارائه-امنیت-حراست-نسخه-جدید.pptx")
+print("pro ok")
