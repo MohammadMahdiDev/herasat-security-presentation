@@ -57,7 +57,7 @@ h=["<html><head><meta charset=utf-8><style>"+css+"</style></head><body>"]
 n=len(slides)
 for i,(t,b,k,im) in enumerate(slides,1):
     if k=="title":
-        h.append(f"<div class='sl title'><div class=tbg></div><div class=tov></div><div class=meta>ارائه‌دهنده: واحد حفاظت فناوری اطلاعات دفتر مرکزی<br>تاریخ: ……………………</div><div class=strip></div></div>");continue
+        h.append(f"<div class='sl title'><div class=tbg></div><div class=tov></div><div class=meta>ارائه‌دهنده: واحد حفاظت فناوری اطلاعات دفتر مرکزی<br>تاریخ: ۶ دی ۱۴۰۵</div><div class=strip></div></div>");continue
     w=" wi" if im else ""
     h.append(f"<div class='sl{w}'><div class=bar></div>"+(f"<div class=ph style='background-image:url({im})'></div>" if im else "")+f"<div class=hd>{t}</div><div class=ct>")
     if k=="two":
