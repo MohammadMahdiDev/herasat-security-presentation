@@ -15,6 +15,10 @@ S=[
  "سیستم خودتان مسئولیت مستقیم شماست. اگر آنتی‌ویروس دیگری نصب است، خودتان حذف کنید یا اجازه دهید IT انجام دهد؛ IT بدون اجازه شما به سیستمتان دسترسی ندارد. اسکن پادویش تضمین کامل نیست؛ حتی اگر هشداری نداد، مجاز بودن منبع حافظه و رعایت فرایند انتقال اطلاعات همچنان الزامی است."),
 ("نکات امنیتی سیستم خودتان","s6.jpg","list",["رمز قوی و قفل سیستم هنگام ترک میز","حافظه ناشناس یا شخصی ممنوع","اتصال تلفن همراه به رایانه ممنوع","نصب نرم‌افزار فقط مجاز و از منبع تأییدشده","نگهداری و پشتیبان فایل‌ها فقط در مسیر مصوب"],
  "هنگام ترک میز سیستم را قفل کنید (Win+L). تلفن همراه حتی برای شارژ به رایانه وصل نشود. فایل‌های کاری و نسخه پشتیبان فقط در مسیر مصوب سازمان نگهداری شوند، نه روی فلش یا هارد شخصی."),
+("رمز عبور: چقدر زمان تا شکستن؟",None,"pw",[("نوع رمز","NTLM (ویندوز)","bcrypt"),("۸ رقم، فقط عدد","لحظه‌ای","۳ ساعت"),("۸ حرف کوچک","کمتر از ۱ ثانیه","۹ ماه"),("۸ نویسه ترکیبی","۲۸ دقیقه","۲ هزار سال"),("۱۲ نویسه ترکیبی","۱۳۰۰ سال","میلیاردها سال"),("کلمه، تکراری یا لو رفته","لحظه‌ای","حدود ۳ ثانیه")],
+ "رمزها به‌صورت هش ذخیره می‌شوند و مهاجم هش را با حدس زدن می‌شکند. سرعت به الگوریتم بستگی دارد: NTLM که ویندوز برای رمز کاربران محلی استفاده می‌کند و MD5 سریع و بدون نمک هستند؛ یک کارت گرافیک RTX 5090 حدود ۳۴۰ میلیارد حدس NTLM و ۲۲۰ میلیارد حدس MD5 در ثانیه می‌زند. bcrypt عمداً کند و نمک‌دار است. اعداد جدول بدترین حالت جست‌وجوی کامل با یک کارت RTX 5090 است؛ ستون bcrypt با تنظیم cost 10. رمز ترکیبی یعنی حروف بزرگ و کوچک، عدد و نماد. اما اگر رمز کلمه معنادار، تکراری یا قبلاً لو رفته باشد، جدول کاربرد ندارد و در حد چند ثانیه شکسته می‌شود. منابع: بنچمارک hashcat منتشرشده در Tom's Hardware و BleepingComputer (آوریل ۲۰۲۶) و جدول رمز Hive Systems ۲۰۲۶."),
+("رمز خوب چه شکلی است؟",None,"list",["حداقل ۱۲ نویسه؛ طول مهم‌تر از پیچیدگی","عبارت عبور: چند کلمه بی‌ربط با عدد و نماد","بدون نام، تاریخ تولد، کد ملی یا شماره تلفن","برای هر سامانه یک رمز جدا","رمز را جایی ننویسید و به کسی ندهید"],
+ "بهترین روش، عبارت عبور است: چند کلمه بی‌ربط که برای خودتان قابل‌به‌خاطرسپاری است، به‌همراه عدد و نماد. مثلاً الگویی مثل Sib!Kooh7-Abr (فقط برای نمایش الگو؛ از خود این مثال استفاده نکنید). هر نویسه اضافه، زمان شکستن را چند ده برابر می‌کند. رمزهایی مثل 123456، نام فرزند یا تاریخ تولد در فهرست‌های آماده مهاجمان هستند و در چند ثانیه امتحان می‌شوند."),
 ("وظایف حفاظت فناوری اطلاعات",None,"list",["نظارت بر شناسنامه رایانه‌ای شبکه، سخت‌افزار و دسترسی‌ها","نظارت بر بستن پورت‌های فیزیکی و منطقی توسط IT","ضوابط ورود و خروج تجهیزات و نظارت بر اجرا","طبقه‌بندی و حفاظت اطلاعات دیجیتال","بررسی گزارش تلاش‌های نفوذ و پیگیری رفع نواقص"],
  "طبق شرح وظایف واحدهای حفاظت IT حراست‌ها در دستگاه‌های دولتی، این واحد سیاست‌گذار و ناظر است و اجرای فنی بر عهده واحد فناوری اطلاعات دستگاه است: تهیه و به‌روزرسانی شناسنامه رایانه‌ای، مسدود کردن پورت‌ها، نظارت بر نصب و توسعه شبکه، نظارت بر پشتیبان‌گیری، حضور در کمیته راهبردی امنیت اطلاعات و بررسی گزارش‌های نفوذ. منبع: شرح وظایف حفاظت IT حراست دانشگاه‌ها و دستگاه‌های اجرایی (مثلاً herasat.iut.ac.ir و trjums.ac.ir)."),
 ("نظارت: تجهیزات و درگاه‌ها",None,"list",["درگاه‌های بلااستفاده طبق سیاست IT غیرفعال","اتصال تجهیزات جانبی غیرمجاز ممنوع","مشاهده اتصال یا تجهیز مشکوک: ثبت و گزارش به IT"],
@@ -50,6 +54,7 @@ h2{{font-size:25px;margin:0 0 22px;line-height:1.5}}
 .ck i{{flex:none;width:22px;height:22px;border-radius:6px;color:#0A1122;font-style:normal;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:13px}}
 .q{{margin-top:22px;border-radius:16px;padding:20px;text-align:center;font-weight:bold;font-size:21px;background:linear-gradient(90deg,#22D3EE,#6366F1)}}
 .nt{{margin-top:18px;background:#0E1730;border:1px solid #1A2745;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.9;color:#CBD5E1}}.nt summary{{color:#22D3EE;font-weight:bold;cursor:pointer}}
+.pw{{width:100%;border-collapse:separate;border-spacing:0 7px;font-size:14px}}.pw th{{color:#22D3EE;text-align:right;padding:4px 8px;font-size:13px}}.pw td{{background:#131D35;padding:11px 8px}}.pw td:first-child{{border-radius:0 10px 10px 0;font-weight:bold}}.pw td:last-child{{border-radius:10px 0 0 10px}}.pw tr:last-child td{{color:#FCA5A5}}
 .cr{{color:#94A3B8;font-size:11px;margin-top:14px}}
 .ft{{position:absolute;bottom:18px;right:20px;left:20px;display:flex;justify-content:space-between;font-size:12px;color:#94A3B8}}.ft b{{color:#22D3EE}}
 .t{{display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center}}
@@ -64,6 +69,8 @@ for i,(t,im,k,b,nt) in enumerate(S,2):
         h+= [f"<div class=c><span class=n>{str(j).translate(fa)}</span>{x}</div>" for j,x in enumerate(b,1)]
     elif k=="grid":
         h.append("<div class=g>"+"".join(f"<div><i></i><b>{a}</b><span>{c}</span></div>" for a,c in b)+"</div>")
+    elif k=="pw":
+        hd=b[0]; h.append("<table class=pw><tr>"+"".join(f"<th>{x}</th>" for x in hd)+"</tr>"+"".join("<tr>"+"".join(f"<td>{x}</td>" for x in r)+"</tr>" for r in b[1:])+"</table><div class=cr>بدترین حالت، جست‌وجوی کامل با یک کارت RTX 5090</div>")
     elif k=="steps":
         h+= [f"<div class=st><span class=n>{str(j).translate(fa)}</span>{x}</div>" for j,x in enumerate(b,1)]
     elif k=="check":
