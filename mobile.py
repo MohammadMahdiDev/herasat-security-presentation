@@ -45,12 +45,11 @@ h2{{font-size:25px;margin:0 0 22px;line-height:1.5}}
 .t>*{{position:relative;z-index:1}}.t small{{color:#22D3EE;font-weight:bold;font-size:15px}}.t h1{{font-size:29px;margin:8px 0 14px;line-height:1.5}}.t p{{color:#94A3B8;margin:0 0 30px}}
 .bar{{position:absolute;bottom:0;left:0;right:0;height:6px;background:#22D3EE;z-index:1}}"""
 h=[f"<!doctype html><html lang=fa><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>ارائه امنیت</title><style>{css}</style></head><body><div class=wrap>"]
-h.append(f"<section class='sl t' style=\"background-image:url({img('t.jpg')})\"><div class=ln></div><small>ارائه‌دهنده</small><h1>{UNIT}</h1><p>تاریخ: ……………………</p><div class=bar></div></section>")
+h.append(f"<section class='sl t' style=\"background-image:url({img('t.jpg')})\"><div class=ln></div><small>ارائه‌دهنده</small><h1>{UNIT}</h1><p>تاریخ: ۶ دی ۱۴۰۵</p><div class=bar></div></section>")
 for i,(t,im,k,b) in enumerate(S,2):
     h.append("<section class=sl>"+(f"<div class=ph style=\"background-image:url({img(im)})\"></div>" if im else "")+f"<div class=ln></div><h2>{t}</h2>")
     if k in("list","end"):
         h+= [f"<div class=c><span class=n>{str(j).translate(fa)}</span>{x}</div>" for j,x in enumerate(b,1)]
-        if t.startswith("پادویش:"): h.append("<div class=cr>طبق ابلاغیه سازمان پدافند غیرعامل، شماره …… مورخ ……</div>")
     elif k=="grid":
         h.append("<div class=g>"+"".join(f"<div><i></i><b>{a}</b><span>{c}</span></div>" for a,c in b)+"</div>")
     elif k=="steps":
