@@ -60,11 +60,27 @@ h2{{font-size:25px;margin:0 0 22px;line-height:1.5}}
 .t{{display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center}}
 .t:after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,17,34,.35),rgba(10,17,34,.97) 60%)}}
 .t>*{{position:relative;z-index:1}}.t small{{color:#22D3EE;font-weight:bold;font-size:15px}}.t h1{{font-size:29px;margin:8px 0 14px;line-height:1.5}}.t p{{color:#94A3B8;margin:0 0 30px}}
-.bar{{position:absolute;bottom:0;left:0;right:0;height:6px;background:#22D3EE;z-index:1}}"""
+.bar{{position:absolute;bottom:0;left:0;right:0;height:6px;background:#22D3EE;z-index:1}}
+.t .in{{position:relative;z-index:1}}
+@media (min-width:900px){{
+.sl{{padding:0 0 80px;display:flex;flex-direction:column}}.sl:before{{width:420px;height:420px;top:-140px;left:-120px}}
+.ph{{margin:0;height:34vh;flex:none}}
+.in{{width:100%;max-width:1040px;margin:0 auto;padding:48px 40px 0}}
+.t{{justify-content:flex-end}}.t .in{{padding-bottom:60px}}
+h2{{font-size:36px;margin-bottom:30px}}.ln{{width:64px;height:5px}}
+.c,.st{{font-size:21px;padding:18px 22px;margin-bottom:14px}}.n{{width:40px;height:40px;font-size:18px}}.st .n{{width:46px;height:46px;font-size:21px}}
+.g{{gap:16px}}.g div{{padding:22px}}.g b{{font-size:23px}}.g span{{font-size:17px}}
+.hd{{font-size:20px}}.ck{{font-size:19px;padding:14px 18px}}
+.chk{{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}}
+.pw{{font-size:18px}}.pw th{{font-size:16px}}.pw td{{padding:14px 12px}}
+.q{{font-size:28px;padding:26px}}.nt{{font-size:16px}}.cr{{font-size:13px}}
+.t small{{font-size:19px}}.t h1{{font-size:46px}}.t p{{font-size:20px}}
+.ft{{max-width:1040px;margin:0 auto;padding:0 40px;font-size:14px}}
+}}"""
 h=[f"<!doctype html><html lang=fa><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>ارائه امنیت</title><style>{css}</style></head><body><div class=wrap>"]
-h.append(f"<section class='sl t' style=\"background-image:url({img('t.jpg')})\"><div class=ln></div><small>ارائه‌دهنده</small><h1>{UNIT}</h1><p>تاریخ: ۶ دی ۱۴۰۵</p><div class=bar></div></section>")
+h.append(f"<section class='sl t' style=\"background-image:url({img('t.jpg')})\"><div class=in><div class=ln></div><small>ارائه‌دهنده</small><h1>{UNIT}</h1><p>تاریخ: ۶ دی ۱۴۰۵</p></div><div class=bar></div></section>")
 for i,(t,im,k,b,nt) in enumerate(S,2):
-    h.append("<section class=sl>"+(f"<div class=ph style=\"background-image:url({img(im)})\"></div>" if im else "")+f"<div class=ln></div><h2>{t}</h2>")
+    h.append("<section class=sl>"+(f"<div class=ph style=\"background-image:url({img(im)})\"></div>" if im else "")+f"<div class=in><div class=ln></div><h2>{t}</h2>")
     if k in("list","end"):
         h+= [f"<div class=c><span class=n>{str(j).translate(fa)}</span>{x}</div>" for j,x in enumerate(b,1)]
     elif k=="grid":
@@ -74,9 +90,11 @@ for i,(t,im,k,b,nt) in enumerate(S,2):
     elif k=="steps":
         h+= [f"<div class=st><span class=n>{str(j).translate(fa)}</span>{x}</div>" for j,x in enumerate(b,1)]
     elif k=="check":
+        h.append("<div class=chk>")
         for (hd,rows),col in zip(b,("#22D3EE","#818CF8")):
-            h.append(f"<div class=hd style='background:{col}'>{hd}</div>"+"".join(f"<div class=ck><i style='background:{col}'>✓</i>{r}</div>" for r in rows))
+            h.append(f"<div><div class=hd style='background:{col}'>{hd}</div>"+"".join(f"<div class=ck><i style='background:{col}'>✓</i>{r}</div>" for r in rows)+"</div>")
+        h.append("</div>")
     if k=="end": h.append("<div class=q>اگر سوالی دارید مطرح کنید</div><div class=cr>منابع تصاویر: Unsplash.com</div>")
-    h.append(f"<details class=nt><summary>نکته گوینده</summary>{nt}</details><div class=ft><span>{UNIT}</span><b>{str(i).translate(fa)} / {str(N).translate(fa)}</b></div></section>")
-h.append("</div></body></html>")
-open("ارائه-امنیت-حراست-موبایل.html","w").write("".join(h)); print("ok")
+    h.append(f"<details class=nt><summary>نکته گوینده</summary>{nt}</details></div><div class=ft><span>{UNIT}</span><b>{str(i).translate(fa)} / {str(N).translate(fa)}</b></div></section>")
+h.append("</div><script>var w=document.querySelector('.wrap');document.addEventListener('keydown',function(e){var k=e.key,d=0;if(k=='ArrowDown'||k=='PageDown'||k==' ')d=1;if(k=='ArrowUp'||k=='PageUp')d=-1;if(!d)return;e.preventDefault();var s=[].slice.call(document.querySelectorAll('.sl')),i=Math.round(w.scrollTop/innerHeight);i=Math.max(0,Math.min(s.length-1,i+d));s[i].scrollIntoView({behavior:'smooth'})})</script></body></html>")
+open("ارائه-امنیت-حراست.html","w").write("".join(h)); print("ok")
